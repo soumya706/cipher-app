@@ -1,0 +1,84 @@
+# ═══════════════════════════════════════════════════════════════
+#  CIPHER — .gitignore
+#  Never commit secrets, certificates, or build artifacts
+# ═══════════════════════════════════════════════════════════════
+
+
+# ── Environment variables (SECRETS — never commit these) ────────
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+*.env
+
+
+# ── TLS / SSL certificates (SECRETS — never commit these) ───────
+artifacts/api-server/certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+
+# ── Dependencies ─────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+
+# ── Build output ─────────────────────────────────────────────────
+dist/
+build/
+artifacts/cipher-frontend/dist/
+artifacts/api-server/dist/
+
+
+# ── TypeScript / Vite cache ───────────────────────────────────────
+*.tsbuildinfo
+.vite/
+artifacts/cipher-frontend/.vite/
+
+
+# ── Logs ─────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# ── OS generated files ───────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+
+# ── IDE / Editor ─────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+
+# ── MongoDB local data ───────────────────────────────────────────
+data/db/
+
+
+# ── Misc ─────────────────────────────────────────────────────────
+.cache/
+.temp/
+.tmp/
+*.zip
+*.tar.gz
