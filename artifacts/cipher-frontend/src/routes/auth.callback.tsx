@@ -29,7 +29,7 @@ function AuthCallback() {
       try {
         setStatus("Setting up your secure keys...");
 
-        const res = await fetch("http://localhost:5000/api/auth/me", {
+        const res = await fetch("https://localhost:5000/api/auth/me", {
           headers: { Authorization: `Bearer ${accessToken}` },
         });
         const data = await res.json();

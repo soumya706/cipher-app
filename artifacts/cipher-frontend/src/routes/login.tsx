@@ -53,7 +53,7 @@ function Login() {
         <GoogleButton
           loading={loading}
           onClick={() => {
-            window.location.href = "http://localhost:5000/api/auth/google";
+            window.location.href = "https://localhost:5000/api/auth/google";
           }}
         />
         <div className="flex items-center gap-3 text-[10px] uppercase tracking-wider text-muted-foreground">

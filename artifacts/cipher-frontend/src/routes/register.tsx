@@ -69,8 +69,7 @@ function Register() {
         <GoogleButton
           label="Sign up with Google"
           loading={loading}
-          disabled
-          onClick={() => {}}
+          onClick={registerWithGoogle}
         />
         <div className="flex items-center gap-3 text-[10px] uppercase tracking-wider text-muted-foreground">
           <div className="h-px flex-1 bg-border" /> or with email <div className="h-px flex-1 bg-border" />

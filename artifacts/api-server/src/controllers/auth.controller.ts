@@ -183,24 +183,6 @@ export async function refreshToken(req: Request, res: Response, next: NextFuncti
   }
 }
 
-// export async function logout(req: Request, res: Response, next: NextFunction): Promise<void> {
-//   try {
-//     const { refreshToken: token } = req.body;
-//     const ip = getClientIp(req);
-//     const ua = req.headers["user-agent"] || "unknown";
-
-//     if (token) await revokeSession(token);
-//     if (req.user) {
-//       await User.findByIdAndUpdate(req.user.id, { isOnline: false, lastSeen: new Date() });
-//       await auditLog({ userId: req.user.id, event: "logout", ip, userAgent: ua });
-//     }
-
-//     sendSuccess(res, { message: "Logged out successfully" });
-//   } catch (err) {
-//     next(err);
-//   }
-// }
-
 export async function logout(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { refreshToken: token } = req.body;
@@ -226,19 +208,6 @@ export async function logout(req: Request, res: Response, next: NextFunction): P
     next(err);
   }
 }
-
-// export async function logoutAll(req: Request, res: Response, next: NextFunction): Promise<void> {
-//   try {
-//     const ip = getClientIp(req);
-//     const ua = req.headers["user-agent"] || "unknown";
-//     await revokeAllSessions(req.user!.id);
-//     await User.findByIdAndUpdate(req.user!.id, { isOnline: false, lastSeen: new Date() });
-//     await auditLog({ userId: req.user!.id, event: "session_revoked", ip, userAgent: ua, metadata: { all: true } });
-//     sendSuccess(res, { message: "All sessions revoked" });
-//   } catch (err) {
-//     next(err);
-//   }
-// }
 
 export async function logoutAll(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
@@ -413,7 +382,7 @@ export async function googleCallback(req: Request, res: Response, next: NextFunc
       needsKeySetup: needsKeySetup ? "true" : "false",
     });
 
-    res.redirect(`http://localhost:3000/auth/callback?${params.toString()}`);
+    res.redirect(`https://localhost:3000/auth/callback?${params.toString()}`);
   } catch (err) {
     next(err);
   }

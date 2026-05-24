@@ -172,12 +172,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 const loginWithGoogle = async () => {
   // Redirect to backend — Google handles the rest
-  window.location.href = "http://localhost:5000/api/auth/google";
+  window.location.href = "https://localhost:5000/api/auth/google";
 };
 
 const registerWithGoogle = async () => {
   // Same flow as login — backend creates account if new
-  window.location.href = "http://localhost:5000/api/auth/google";
+  window.location.href = "https://localhost:5000/api/auth/google";
 };
 
 // Called by /auth/callback route after Google redirects back
